@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: sociallens-api
+    runtime: python
+    rootDir: backend
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: SMA_SECRET
+        generateValue: true
+      - key: ALLOW_ORIGINS
+        sync: false   # set to your Vercel URL after first deploy
+      - key: APIFY_TOKEN
+        sync: false   # paste your Apify token in the Render UI
+      - key: APIFY_ACTOR
+        value: kaitoeasyapi~twitter-x-data-tweet-scraper-pay-per-result-cheapest
+      - key: SMA_DB_PATH
+        value: /tmp/sma.db   # ephemeral on free tier; OK for demo
